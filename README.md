@@ -85,7 +85,7 @@ the body's id, so nothing is labelled as a feature the geometry did not support.
 ```elixir
 def deps do
   [
-    {:ex_monty_cad, "~> 0.6.3"}
+    {:ex_monty_cad, "~> 0.7.0"}
   ]
 end
 ```

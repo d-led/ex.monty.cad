@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
+
+A part's features become objects a run can learn, an assembly is one object, and
+the decision-maker is gone.
 
 ### Added
 
@@ -16,6 +19,32 @@
   the body's id, and `:target` — or, unset, the feature the start pose looks at —
   is the object a supervised episode scores against. A face the recognition could
   not explain carries the body's id, never a feature's.
+- **An assembly is one object.** `MontyCad.Assembly.place/3` moves a part's
+  nodes — locations and every pose direction — into an assembly frame from
+  quiddity's 3×4 placement, `Assembly.meshes/2` merges its instances into one
+  mesh, and `Training.write_assembly/4` writes one object whose nodes came from
+  several files.
+- **The part as a mesh for the physics world.** `MontyCad.Export.part_mesh/2`
+  and `MontyCad.Export.feature_meshes/2` give the whole tessellation, or one mesh
+  per feature record plus the body, in metres, as plain vertices and triangles.
+- **A memory taught through the run's own lens.** `Training.nodes/2` takes
+  `:fov_x` (66° by default), so a feature memory is sampled through the field of
+  view the run's patch camera makes rather than a fixed, wider one.
+- **A CAD program's own part as the fixture** — a SolidCraft plate with three
+  through bores, recognised face by face.
+
+### Changed
+
+- `Scene.open/2` takes `:labelled` to read the recognition; a part that cannot
+  be recognised is an error, not an unlabelled scene.
+- A defined pose is written as `1.0`/`0.0`, as Monty's own libraries hold it, and
+  the exported neutral grey is equal in its three channels.
+
+### Fixed
+
+- `Training` skips a visit whose surface fit failed, as Monty's sensor never
+  hands such a patch to a module; the plate's memory keeps nodes that can earn
+  evidence.
 
 ### Removed
 
@@ -29,8 +58,6 @@
 - **`MontyCad.Plugin.Check` and `mix monty_cad.plugin.check`** — the check existed
   to validate the descriptions of the plugins above.
 - **The `ex_monty_plugin` dependency**, which only those modules used.
-
-`MontyCad.Percept`, `Training`, `Library`, `Inputs` and `Scene` are unchanged.
 
 ## 0.6.2
 
